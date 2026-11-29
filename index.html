@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123f35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mutaba'ah">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>Mutaba'ah Tahsin & Tahfidz</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(145deg,#edf4ef,#f8f7f0);color:#173d34;display:grid;place-items:center;padding:22px}
+    .wrap{width:min(100%,440px);background:#fff;border:1px solid #dce8df;border-radius:28px;padding:28px;box-shadow:0 18px 55px #153d3018;text-align:center}
+    .logo{width:92px;height:92px;border-radius:25px;margin:0 auto 18px;box-shadow:0 8px 24px #123f3520}
+    h1{font-size:24px;line-height:1.2;margin:0 0 8px} .sub{color:#668078;margin:0 0 24px;font-size:14px}
+    .btn{display:block;text-decoration:none;background:#17634d;color:white;font-weight:700;padding:16px 18px;border-radius:15px;margin:12px 0}
+    .install{background:#f1f6f2;color:#205c49;border:1px solid #d9e7dc;cursor:pointer;width:100%;font:inherit;font-weight:700;padding:14px;border-radius:15px}
+    .note{font-size:12px;line-height:1.55;color:#71837d;margin-top:20px}
+    .tag{display:inline-block;background:#f5f0df;color:#8a6a2f;border-radius:99px;padding:6px 12px;font-size:11px;font-weight:700;letter-spacing:.06em;margin-bottom:15px}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="logo" src="./icons/icon-192.png" alt="Ikon Mutaba'ah">
+    <div class="tag">SDIT AL IMAN</div>
+    <h1>Mutaba'ah Tahsin &amp; Tahfidz</h1>
+    <p class="sub">Laporan harian dan bulanan pembelajaran Al-Qur'an</p>
+    <a class="btn" href="https://script.google.com/macros/s/AKfycbz2yLNT7yi3KkTHh7VY4O4P7UMbN5WmP8C7ZcA0PN_1kvSDY0RAsSSJ11OlGtYQMKoR1g/exec">Buka Aplikasi Mutaba'ah</a>
+    <button class="install" id="installBtn" hidden>Pasang aplikasi di perangkat</button>
+    <p class="note">Aplikasi ini membutuhkan koneksi internet untuk login, menginput mutaba'ah, dan membuka laporan. Data tetap dikelola oleh sistem Google Apps Script yang sudah digunakan.</p>
+    <p class="note" id="iosHelp">iPhone: buka halaman ini melalui Safari, tekan tombol Bagikan, lalu pilih “Add to Home Screen” / “Tambahkan ke Layar Utama”.</p>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));
+    }
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault(); deferredPrompt = e; installBtn.hidden = false;
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; installBtn.hidden = true;
+    });
+  </script>
+</body>
+</html>
