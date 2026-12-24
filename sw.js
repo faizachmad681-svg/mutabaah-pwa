@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mutabaah-pwa-shell-v1';
+const CACHE_NAME = 'mutabaah-pwa-shell-v2';
 const SHELL = [
   './',
   './index.html',
